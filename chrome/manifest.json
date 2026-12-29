@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "PageTitleOverlay for Chrome",
+  "short_name": "PageTitleOverlay",
+  "version": "0.2.0",
+  "description": "Displays the page title in a small overlay; configurable position, colors, and enabled state.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "PageTitleOverlay for Chrome",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "defaults.js",
+        "content_script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

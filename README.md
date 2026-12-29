@@ -63,3 +63,33 @@ Notes & troubleshooting
 - If you see the overlay not updating or not appearing on some pages: internal pages (about: pages), certain cross-origin iframes, or pages that heavily sandbox scripts may prevent the content script from running.
 
 
+---
+
+## PageTitleOverlay for Chrome（Manifest V3）
+
+`chrome/` フォルダに Google Chrome 向け Manifest V3 実装を収録しています。
+
+### 開発者モードでの読み込み手順（ローカルインストール）
+
+1. Chrome で `chrome://extensions` を開きます。
+2. 右上の「デベロッパー モード」をオンにします。
+3. 「パッケージ化されていない拡張機能を読み込む」をクリックし、本リポジトリの `chrome/` フォルダを選択します。
+
+### 配布用 ZIP の生成手順
+
+エクスプローラーから `build_chrome_zip.bat` をダブルクリックするか、リポジトリルートで以下のコマンドを実行します。
+
+```powershell
+.\build_chrome_zip.bat
+```
+
+リポジトリルートに `PageTitleOverlay for Chrome.zip`（`chrome/` の中身をスラッシュ区切りの相対パスでルート直下に格納した ZIP）が生成されます。
+
+### Firefox 版との主な仕様差
+
+- **最小権限（`storage` のみ）**: Chrome 版の `permissions` は `["storage"]` のみで、`contextMenus` などの追加権限は要求しません。
+- **右クリックメニュー**: 拡張機能アイコン右クリック時は Chrome 標準の「オプション」メニューから設定画面を開きます（左クリックで有効／無効をトグル）。
+- **ライト／ダーク自動配色**: Firefox の `browser.theme.getCurrent()` に代わり、`prefers-color-scheme` を検出してライト／ダーク向け配色プリセットを適用できます。
+- **リアルタイムプレビュー**: オプション画面に市松模様背景のプレビュー欄を備え、色・透明度・フォントサイズ・有効／無効の変更を保存前にリアルタイム確認できます。
+- **Shadow DOM 隔離・フルスクリーン自動非表示**: オーバーレイを Shadow DOM 内に隔離してページ CSS との干渉を防ぎ、フルスクリーン表示中（動画視聴時など）は自動的に非表示にします。
+
